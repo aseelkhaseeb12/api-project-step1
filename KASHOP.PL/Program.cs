@@ -1,10 +1,7 @@
-
-using KASHOP.BLL;
 using KASHOP.BLL.Settings;
 using KASHOP.DAL.Data;
-using KASHOP.DAL.Models;
-using KASHOP.DAL.Repositories;
-using Microsoft.AspNetCore.Localization;
+using KASHOP.PL.Extensions;
+using KASHOP.PL.Utils;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -12,42 +9,31 @@ namespace KASHOP.PL
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
-            builder.Services.Configure<RequestLocalizationOptions>(options =>
-            {
-                options.SetDefaultCulture(SupportedLanguages.Default);
-                options.AddSupportedCultures(SupportedLanguages.Languages);
-                options.AddSupportedUICultures(SupportedLanguages.Languages);
-                options.RequestCultureProviders = new List<IRequestCultureProvider>
-                {
-                    new AcceptLanguageHeaderRequestCultureProvider()
-                };
-            });
+            // Modular Service Extensions
+            builder.Services.AddLocalizationConfig();
+            builder.Services.AddIdentityServices();
+            builder.Services.AddApplicationServices();
 
-            builder.Services.AddScoped<IGenericRepository<Category>, GenericRepository<Category>>();
-            builder.Services.AddScoped<IGenericRepository<Product>, GenericRepository<Product>>();
-            builder.Services.AddScoped<ICategoryService, CategoryService>();
-            builder.Services.AddScoped<IFileService, FileService>();
-            builder.Services.AddScoped<IProductService, ProductService>();
-
+            // DbContext Configuration
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-            MapsterConfig.RegisterMappings();
-
             var app = builder.Build();
 
+            // Configure the HTTP request pipeline.
             app.UseRequestLocalization(app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value);
+
+            MapsterConfig.RegisterMappings();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
@@ -60,7 +46,17 @@ namespace KASHOP.PL
 
             app.UseAuthorization();
             app.UseStaticFiles();
+
             app.MapControllers();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var seeders = scope.ServiceProvider.GetServices<ISeedData>();
+                foreach (var seeder in seeders)
+                {
+                    await seeder.DataSeed();
+                }
+            }
 
             app.Run();
         }

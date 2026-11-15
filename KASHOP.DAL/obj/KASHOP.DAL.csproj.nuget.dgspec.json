@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Aseel\\Documents\\Courses\\Backend\\ASP Dot Net Core\\tasks\\API\\API_Project_Step6\\KASHOP\\KASHOP.DAL\\KASHOP.DAL.csproj": {}
+    "C:\\Users\\Aseel\\Documents\\Courses\\Backend\\ASP Dot Net Core\\tasks\\API\\API_Project_Step7\\KASHOP\\KASHOP.DAL\\KASHOP.DAL.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Aseel\\Documents\\Courses\\Backend\\ASP Dot Net Core\\tasks\\API\\API_Project_Step6\\KASHOP\\KASHOP.DAL\\KASHOP.DAL.csproj": {
+    "C:\\Users\\Aseel\\Documents\\Courses\\Backend\\ASP Dot Net Core\\tasks\\API\\API_Project_Step7\\KASHOP\\KASHOP.DAL\\KASHOP.DAL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Aseel\\Documents\\Courses\\Backend\\ASP Dot Net Core\\tasks\\API\\API_Project_Step6\\KASHOP\\KASHOP.DAL\\KASHOP.DAL.csproj",
+        "projectUniqueName": "C:\\Users\\Aseel\\Documents\\Courses\\Backend\\ASP Dot Net Core\\tasks\\API\\API_Project_Step7\\KASHOP\\KASHOP.DAL\\KASHOP.DAL.csproj",
         "projectName": "KASHOP.DAL",
-        "projectPath": "C:\\Users\\Aseel\\Documents\\Courses\\Backend\\ASP Dot Net Core\\tasks\\API\\API_Project_Step6\\KASHOP\\KASHOP.DAL\\KASHOP.DAL.csproj",
+        "projectPath": "C:\\Users\\Aseel\\Documents\\Courses\\Backend\\ASP Dot Net Core\\tasks\\API\\API_Project_Step7\\KASHOP\\KASHOP.DAL\\KASHOP.DAL.csproj",
         "packagesPath": "C:\\Users\\Aseel\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Aseel\\Documents\\Courses\\Backend\\ASP Dot Net Core\\tasks\\API\\API_Project_Step6\\KASHOP\\KASHOP.DAL\\obj\\",
+        "outputPath": "C:\\Users\\Aseel\\Documents\\Courses\\Backend\\ASP Dot Net Core\\tasks\\API\\API_Project_Step7\\KASHOP\\KASHOP.DAL\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -45,7 +45,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net8.0": {
@@ -55,6 +55,10 @@
             "Microsoft.AspNetCore.Http.Features": {
               "target": "Package",
               "version": "[5.0.17, )"
+            },
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.31, )"
             },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
@@ -87,7 +91,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
