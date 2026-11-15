@@ -20,5 +20,12 @@ namespace KASHOP.PL.Controllers
             var (success, errors) = await _authService.RegisterAsync(request);
             return success ? Ok() : BadRequest(new { errors });
         }
+
+        [HttpPost("Login")]
+        public async Task<IActionResult> Login(LoginRequest request)
+        {
+            var (success, error, response) = await _authService.LoginAsync(request);
+            return success ? Ok(response) : BadRequest(new { error });
+        }
     }
 }

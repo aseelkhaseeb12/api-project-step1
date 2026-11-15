@@ -21,7 +21,7 @@ namespace KASHOP.PL
 
             // Modular Service Extensions
             builder.Services.AddLocalizationConfig();
-            builder.Services.AddIdentityServices();
+            builder.Services.AddIdentityServices(builder.Configuration);
             builder.Services.AddApplicationServices();
 
             // DbContext Configuration
