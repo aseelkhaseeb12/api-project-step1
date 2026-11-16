@@ -27,5 +27,12 @@ namespace KASHOP.PL.Controllers
             var (success, error, response) = await _authService.LoginAsync(request);
             return success ? Ok(response) : BadRequest(new { error });
         }
+
+        [HttpGet("confirm-email")]
+        public async Task<IActionResult> ConfirmEmail([FromQuery] string userId, [FromQuery] string token)
+        {
+            var (success, error) = await _authService.ConfirmEmailAsync(userId, token);
+            return success ? Ok("done") : BadRequest(new { error });
+        }
     }
 }

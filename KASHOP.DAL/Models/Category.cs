@@ -1,6 +1,6 @@
 ﻿namespace KASHOP.DAL.Models
 {
-    public class Category
+    public class Category : AuditableEntity
     {
         public int Id { get; set; }
         public bool Status { get; set; }

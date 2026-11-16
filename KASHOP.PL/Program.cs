@@ -1,3 +1,4 @@
+using KASHOP.BLL;
 using KASHOP.BLL.Settings;
 using KASHOP.DAL.Data;
 using KASHOP.PL.Extensions;
@@ -19,10 +20,14 @@ namespace KASHOP.PL
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            builder.Services.AddHttpContextAccessor();
+
             // Modular Service Extensions
             builder.Services.AddLocalizationConfig();
             builder.Services.AddIdentityServices(builder.Configuration);
             builder.Services.AddApplicationServices();
+
+            builder.Services.AddTransient<IEmailService, EmailService>();
 
             // DbContext Configuration
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
