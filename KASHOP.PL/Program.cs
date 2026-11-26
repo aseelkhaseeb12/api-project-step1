@@ -1,6 +1,8 @@
 using KASHOP.BLL;
+using KASHOP.BLL.Extensions;
 using KASHOP.BLL.Settings;
 using KASHOP.DAL.Data;
+using KASHOP.DAL.Extensions;
 using KASHOP.PL.Extensions;
 using KASHOP.PL.Utils;
 using Microsoft.EntityFrameworkCore;
@@ -20,19 +22,13 @@ namespace KASHOP.PL
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
-            builder.Services.AddHttpContextAccessor();
-
             // Modular Service Extensions
-            builder.Services.AddLocalizationConfig();
-            builder.Services.AddIdentityServices(builder.Configuration);
-            builder.Services.AddApplicationServices();
-
-            builder.Services.AddTransient<IEmailService, EmailService>();
-
-            // DbContext Configuration
-            builder.Services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
+            builder.Services.AddDataAccessLayer(builder.Configuration);
+            builder.Services.AddBusinessLogicLayer();
+            builder.Services.AddAuthenticationConfig(builder.Configuration);
+            builder.Services.AddLocalizationConfiguration();
+            builder.Services.AddSeeders();
+            
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

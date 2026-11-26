@@ -38,12 +38,19 @@ namespace KASHOP.PL.Controllers
             return result is not null ? Ok(result) : BadRequest();
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
-        {
-            var result = await _categoryService.DeleteAsync(id, cancellationToken);
-            return result ? NoContent() : BadRequest();
-        }
+        //[HttpDelete("{id}")]
+        //public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+        //{
+        //    var result = await _categoryService.DeleteAsync(id, cancellationToken);
+
+        //    if (result.IsSuccess) return NoContent();
+        //    else if (result.ErrorType == BLL.Common.ErrorType.NotFound)
+        //        return NotFound(new { errors = result.Errors });
+        //    else if (result.ErrorType == BLL.Common.ErrorType.Conflict)
+        //        return Conflict(new { errors = result.Errors });
+        //    else
+        //        return BadRequest(new { errors = result.Errors });
+        //}
 
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, CategoryRequest request, CancellationToken cancellationToken)

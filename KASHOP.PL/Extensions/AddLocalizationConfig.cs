@@ -3,11 +3,11 @@ using Microsoft.AspNetCore.Localization;
 
 namespace KASHOP.PL.Extensions
 {
-    public static class LocalizationServiceExtensions
+    public static class AddLocalizationConfig
     {
-        public static IServiceCollection AddLocalizationConfig(this IServiceCollection services)
+        public static IServiceCollection AddLocalizationConfiguration(this IServiceCollection service)
         {
-            services.Configure<RequestLocalizationOptions>(options => {
+            service.Configure<RequestLocalizationOptions>(options => {
                 options.SetDefaultCulture(SupportedLanguages.Default);
                 options.AddSupportedCultures(SupportedLanguages.Languages);
                 options.AddSupportedUICultures(SupportedLanguages.Languages);
@@ -17,7 +17,7 @@ namespace KASHOP.PL.Extensions
                 };
             });
 
-            return services;
+            return service;
         }
     }
 }

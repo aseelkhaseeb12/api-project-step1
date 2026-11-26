@@ -17,22 +17,22 @@ namespace KASHOP.PL.Controllers
         [HttpPost("Register")]
         public async Task<IActionResult> Register(RegisterRequest request)
         {
-            var (success, errors) = await _authService.RegisterAsync(request);
-            return success ? Ok() : BadRequest(new { errors });
+            var result = await _authService.RegisterAsync(request);
+            return result.IsSuccess ? Ok(result.Data) : BadRequest(new { errors = result.Errors });
         }
 
         [HttpPost("Login")]
         public async Task<IActionResult> Login(LoginRequest request)
         {
-            var (success, error, response) = await _authService.LoginAsync(request);
-            return success ? Ok(response) : BadRequest(new { error });
+            var result = await _authService.LoginAsync(request);
+            return result.IsSuccess ? Ok(result.Data) : BadRequest(new { errors = result.Errors });
         }
 
         [HttpGet("confirm-email")]
         public async Task<IActionResult> ConfirmEmail([FromQuery] string userId, [FromQuery] string token)
         {
-            var (success, error) = await _authService.ConfirmEmailAsync(userId, token);
-            return success ? Ok("done") : BadRequest(new { error });
+            var result = await _authService.ConfirmEmailAsync(userId, token);
+            return result.IsSuccess ? Ok(result.Data) : BadRequest(new { errors = result.Errors });
         }
     }
 }

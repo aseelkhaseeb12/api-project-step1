@@ -1,7 +1,5 @@
-﻿using KASHOP.BLL;
-using KASHOP.DAL.Data;
+﻿using KASHOP.DAL.Data;
 using KASHOP.DAL.Models;
-using KASHOP.PL.Utils;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
@@ -9,11 +7,19 @@ using System.Text;
 
 namespace KASHOP.PL.Extensions
 {
-    public static class IdentityServiceExtensions
+    public static class AuthenticationRegistration
     {
-        public static IServiceCollection AddIdentityServices(this IServiceCollection services, IConfiguration configuration)
+        public static IServiceCollection AddAuthenticationConfig(this IServiceCollection service, IConfiguration configuration)
         {
-            services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+            AddIdentity(service);
+            AddJwt(service, configuration);
+
+            return service;
+        }
+
+        private static void AddIdentity(IServiceCollection service)
+        {
+            service.AddIdentity<ApplicationUser, IdentityRole>(options =>
             {
                 options.Password.RequiredLength = 8;
                 options.Password.RequireDigit = true;
@@ -30,8 +36,11 @@ namespace KASHOP.PL.Extensions
             })
             .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddDefaultTokenProviders();
+        }
 
-            services.AddAuthentication(options =>
+        private static void AddJwt(IServiceCollection service, IConfiguration configuration)
+        {
+            service.AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
                 options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -49,12 +58,6 @@ namespace KASHOP.PL.Extensions
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["Jwt:SecretKey"]))
                 };
             });
-
-            services.AddScoped<ISeedData, RoleSeedData>();
-            services.AddScoped<ITokenService, TokenService>();
-            services.AddScoped<IAuthService, AuthService>();
-
-            return services;
         }
     }
 }

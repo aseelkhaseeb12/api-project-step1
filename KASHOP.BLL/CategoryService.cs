@@ -1,4 +1,5 @@
-﻿using KASHOP.BLL.Settings;
+﻿using KASHOP.BLL.Common;
+using KASHOP.BLL.Settings;
 using KASHOP.DAL.DTO.Requests;
 using KASHOP.DAL.DTO.Responses;
 using KASHOP.DAL.Models;
@@ -42,16 +43,25 @@ namespace KASHOP.BLL
             return true;
         }
 
-        public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
-        {
-            var category = await _repository.GetOneAsync(
-                filter: c => c.Id == id,
-                cancellationToken: cancellationToken
-                );
-            if (category is null) return false;
-            await _repository.RemoveAsync(category, cancellationToken);
-            return true;
-        }
+        //public async Task<Result> DeleteAsync(int id, CancellationToken cancellationToken = default)
+        //{
+        //    var category = await _repository.GetOneAsync(
+        //        filter: c => c.Id == id,
+        //        cancellationToken: cancellationToken
+        //    );
+
+        //    if (category is null)
+        //        return new Result { IsSuccess = false, Errors = ["Category Not Found"] };
+
+        //    var hasProducts = await _repository.GetOneAsync(c => c.Id == id && c.Products.Any());
+
+        //    if (hasProducts is not null)
+        //        return new Result { IsSuccess = false, Errors = ["cannot delete category that has products"] };
+
+        //    await _repository.RemoveAsync(category, cancellationToken);
+
+        //    return new Result { IsSuccess = true };
+        //}
 
         public async Task<CategoryResponse?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         {
