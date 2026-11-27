@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Localization;
 
 namespace KASHOP.PL.Extensions
 {
-    public static class AddLocalizationConfig
+    public static class AddLocalizationRegistration
     {
         public static IServiceCollection AddLocalizationConfiguration(this IServiceCollection service)
         {

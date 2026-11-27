@@ -1,5 +1,6 @@
 ﻿using KASHOP.BLL;
 using KASHOP.DAL.DTO.Requests;
+using KASHOP.PL.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -24,39 +25,33 @@ namespace KASHOP.PL.Controllers
             return Ok(categories);
         }
 
-        [HttpPost("")]
-        public async Task<IActionResult> Create(CategoryRequest request, CancellationToken cancellationToken)
-        {
-            var result = await _categoryService.CreateAsync(request, cancellationToken);
-            return result? Ok() : BadRequest();
-        }
-
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id ,CancellationToken cancellationToken)
         {
             var result = await _categoryService.GetByIdAsync(id,cancellationToken);
-            return result is not null ? Ok(result) : BadRequest();
+            return result.IsSuccess ? Ok(result) : result.ToErrorResponse();
         }
 
-        //[HttpDelete("{id}")]
-        //public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
-        //{
-        //    var result = await _categoryService.DeleteAsync(id, cancellationToken);
-
-        //    if (result.IsSuccess) return NoContent();
-        //    else if (result.ErrorType == BLL.Common.ErrorType.NotFound)
-        //        return NotFound(new { errors = result.Errors });
-        //    else if (result.ErrorType == BLL.Common.ErrorType.Conflict)
-        //        return Conflict(new { errors = result.Errors });
-        //    else
-        //        return BadRequest(new { errors = result.Errors });
-        //}
+        [HttpPost("")]
+        public async Task<IActionResult> Create(CategoryRequest request, CancellationToken cancellationToken)
+        {
+            var result = await _categoryService.CreateAsync(request, cancellationToken);
+            return result.IsSuccess ? Ok() : result.ToErrorResponse();
+        }
 
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, CategoryRequest request, CancellationToken cancellationToken)
         {
             var result = await _categoryService.UpdateAsync(id, request, cancellationToken);
-            return result ? Ok() : BadRequest();
+            return result.IsSuccess ? NoContent() : result.ToErrorResponse();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+        {
+            var result = await _categoryService.DeleteAsync(id, cancellationToken);
+
+            return result.IsSuccess ? NoContent() : result.ToErrorResponse();
         }
     }
 }

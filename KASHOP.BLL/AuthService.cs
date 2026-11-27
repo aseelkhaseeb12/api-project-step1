@@ -57,10 +57,10 @@ namespace KASHOP.BLL
             var result = await _signInManager.CheckPasswordSignInAsync(user, request.Password, true);
 
             if (result.IsNotAllowed)
-                return Result<LoginResponse>.UnAuthorized(["confirm your email"]);
+                return Result<LoginResponse>.Forbidden(["confirm your email"]);
 
             if (result.IsLockedOut)
-                return Result<LoginResponse>.UnAuthorized(["Account is locked, try again later"]);
+                return Result<LoginResponse>.Forbidden(["Account is locked, try again later"]);
 
             if (!result.Succeeded)
                 return Result<LoginResponse>.UnAuthorized(["invalid email or passwords"]);

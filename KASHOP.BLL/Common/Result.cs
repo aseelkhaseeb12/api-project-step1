@@ -11,10 +11,10 @@
     }
     public class Result<T>
     {
-        public T? Data { get; set; }
+        public T? Data { get; }
         public bool IsSuccess { get; }
-        public List<string>? Errors { get; set; }
-        public ErrorType ErrorType { get; set; }
+        public List<string>? Errors { get; }
+        public ErrorType ErrorType { get; }
 
         private Result(bool isSuccess, T? data, List<string> errors, ErrorType errorType)
         {

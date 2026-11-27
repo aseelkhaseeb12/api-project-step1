@@ -5,7 +5,6 @@ using KASHOP.DAL.DTO.Responses;
 using KASHOP.DAL.Models;
 using KASHOP.DAL.Repositories;
 using Mapster;
-using System.Reflection.Metadata.Ecma335;
 
 namespace KASHOP.BLL
 {
@@ -16,6 +15,7 @@ namespace KASHOP.BLL
         {
             _repository = repository;
         }
+
         public async Task<List<CategoryResponse>> GetAllAsync(CancellationToken cancellationToken = default)
         {
             var categories = await _repository.GetAsync(
@@ -25,9 +25,24 @@ namespace KASHOP.BLL
             return categories.Adapt<List<CategoryResponse>>();
         }
 
-        public async Task<bool> CreateAsync(CategoryRequest request, CancellationToken cancellationToken = default)
+        public async Task<Result<CategoryResponse?>> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         {
-            if (!AreTranslationsValid(request.Translations)) return false;
+            var category = await _repository.GetOneAsync(
+                filter: c => c.Id == id,
+                includes: [c => c.Translations],
+                cancellationToken: cancellationToken
+                );
+
+            if (category is null)
+                return Result<CategoryResponse>.NotFound(["Category Not Found"]);
+
+            return Result<CategoryResponse>.Success(category.Adapt<CategoryResponse>());
+        }
+
+        public async Task<Result<bool>> CreateAsync(CategoryRequest request, CancellationToken cancellationToken = default)
+        {
+            if (!AreTranslationsValid(request.Translations))
+                return Result<bool>.Validation(["Translation must include 'en' and 'ar' exactly once"]);
 
             var names = request.Translations.Select(t => t.Name.ToLower()).ToList();
 
@@ -36,55 +51,28 @@ namespace KASHOP.BLL
                 filter: c => c.Translations.Any(t => names.Contains(t.Name.ToLower()))
             );
 
-            if (existing is not null) return false;
+            if (existing is not null)
+                return Result<bool>.Conflict(["a category with this name already exists"]);
 
             var category = request.Adapt<Category>();
             await _repository.CreateAsync(category, cancellationToken);
-            return true;
+            return Result<bool>.Success(true);
         }
 
-        //public async Task<Result> DeleteAsync(int id, CancellationToken cancellationToken = default)
-        //{
-        //    var category = await _repository.GetOneAsync(
-        //        filter: c => c.Id == id,
-        //        cancellationToken: cancellationToken
-        //    );
-
-        //    if (category is null)
-        //        return new Result { IsSuccess = false, Errors = ["Category Not Found"] };
-
-        //    var hasProducts = await _repository.GetOneAsync(c => c.Id == id && c.Products.Any());
-
-        //    if (hasProducts is not null)
-        //        return new Result { IsSuccess = false, Errors = ["cannot delete category that has products"] };
-
-        //    await _repository.RemoveAsync(category, cancellationToken);
-
-        //    return new Result { IsSuccess = true };
-        //}
-
-        public async Task<CategoryResponse?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+        public async Task<Result<bool>> UpdateAsync(int id, CategoryRequest request, CancellationToken cancellationToken = default)
         {
+            if (!AreTranslationsValid(request.Translations))
+                return Result<bool>.Validation(["Translation must include 'en' and 'ar' exactly once"]);
+
             var category = await _repository.GetOneAsync(
-                filter: c => c.Id == id,
-                includes: [c => c.Translations],
-                cancellationToken: cancellationToken
-                );
-            return category.Adapt<CategoryResponse>();
-        }
-
-        public async Task<bool> UpdateAsync(int id, CategoryRequest request, CancellationToken cancellationToken = default)
-        {
-            if (!AreTranslationsValid(request.Translations)) return false;
-
-            var existingCategory = await _repository.GetOneAsync(
                 filter: c => c.Id == id,
                 includes: [c => c.Translations],
                 tracked: true,
                 cancellationToken: cancellationToken
             );
 
-            if (existingCategory is null) return false;
+            if (category is null)
+                return Result<bool>.NotFound(["Category Not Found"]);
 
             var names = request.Translations.Select(t => t.Name.ToLower()).ToList();
             var duplicate = await _repository.GetOneAsync(
@@ -92,16 +80,39 @@ namespace KASHOP.BLL
                 filter: c => c.Id != id && c.Translations.Any(t => names.Contains(t.Name.ToLower()))
             );
 
-            if (duplicate is not null) return false;
+            if (duplicate is not null)
+                return Result<bool>.Conflict(["A category with this name already exists"]);
 
-            existingCategory.Translations.Clear();
-            foreach (var translationRequest in request.Translations)
+            category.Status = request.Status;
+
+            foreach (var translation in request.Translations)
             {
-                existingCategory.Translations.Add(translationRequest.Adapt<CategoryTranslations>());
+                var existingTranslation = category.Translations.FirstOrDefault(t => t.Language == translation.Language);
+                existingTranslation.Name = translation.Name;
             }
 
-            await _repository.UpdateAsync(existingCategory, cancellationToken);
-            return true;
+            await _repository.UpdateAsync(category, cancellationToken);
+            return Result<bool>.Success(true);
+        }
+
+        public async Task<Result<bool>> DeleteAsync(int id, CancellationToken cancellationToken = default)
+        {
+            var category = await _repository.GetOneAsync(
+                filter: c => c.Id == id,
+                cancellationToken: cancellationToken
+            );
+
+            if (category is null)
+                return Result<bool>.NotFound(["Category Not Found"]);
+
+            var hasProducts = await _repository.GetOneAsync(c => c.Id == id && c.Products.Any());
+
+            if (hasProducts is not null)
+                return Result<bool>.Conflict(["can't delete category that has products"]);
+
+            await _repository.RemoveAsync(category, cancellationToken);
+
+            return Result<bool>.Success(true);
         }
 
         private static bool AreTranslationsValid(List<CategoryTranslationRequest> translations)

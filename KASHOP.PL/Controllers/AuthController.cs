@@ -1,5 +1,6 @@
 ﻿using KASHOP.BLL;
 using KASHOP.DAL.DTO.Requests;
+using KASHOP.PL.Extensions;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KASHOP.PL.Controllers
@@ -18,21 +19,21 @@ namespace KASHOP.PL.Controllers
         public async Task<IActionResult> Register(RegisterRequest request)
         {
             var result = await _authService.RegisterAsync(request);
-            return result.IsSuccess ? Ok(result.Data) : BadRequest(new { errors = result.Errors });
+            return result.IsSuccess ? Ok() : result.ToErrorResponse();
         }
 
         [HttpPost("Login")]
         public async Task<IActionResult> Login(LoginRequest request)
         {
             var result = await _authService.LoginAsync(request);
-            return result.IsSuccess ? Ok(result.Data) : BadRequest(new { errors = result.Errors });
+            return result.IsSuccess ? Ok(result.Data) : result.ToErrorResponse();
         }
 
         [HttpGet("confirm-email")]
         public async Task<IActionResult> ConfirmEmail([FromQuery] string userId, [FromQuery] string token)
         {
             var result = await _authService.ConfirmEmailAsync(userId, token);
-            return result.IsSuccess ? Ok(result.Data) : BadRequest(new { errors = result.Errors });
+            return result.IsSuccess ? Ok(result.Data) : result.ToErrorResponse();
         }
     }
 }
