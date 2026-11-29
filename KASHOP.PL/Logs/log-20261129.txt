@@ -1,0 +1,18 @@
+2026-11-29 21:28:30 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 21:28:32 [INF] Now listening on: https://localhost:7261
+2026-11-29 21:28:32 [INF] Now listening on: http://localhost:5142
+2026-11-29 21:28:32 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-29 21:28:32 [INF] Hosting environment: Development
+2026-11-29 21:28:32 [INF] Content root path: C:\Users\Aseel\Documents\Courses\Backend\ASP Dot Net Core\tasks\API\API_Project_Step12\KASHOP\KASHOP.PL
+2026-11-29 21:28:33 [INF] HTTP GET /swagger/index.html responded 200 in 167.7317 ms
+2026-11-29 21:28:34 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 32.4248 ms
+2026-11-29 21:32:30 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 21:32:31 [INF] Now listening on: https://localhost:7261
+2026-11-29 21:32:31 [INF] Now listening on: http://localhost:5142
+2026-11-29 21:32:31 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-29 21:32:31 [INF] Hosting environment: Development
+2026-11-29 21:32:31 [INF] Content root path: C:\Users\Aseel\Documents\Courses\Backend\ASP Dot Net Core\tasks\API\API_Project_Step12\KASHOP\KASHOP.PL
+2026-11-29 21:32:32 [INF] HTTP GET /swagger/index.html responded 200 in 181.4965 ms
+2026-11-29 21:32:33 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 49.2080 ms
+2026-11-29 21:32:49 [WRN] Login failed : email not found fuyfvk@gmail.com
+2026-11-29 21:32:49 [INF] HTTP POST /api/Auth/Login responded 401 in 305.0950 ms

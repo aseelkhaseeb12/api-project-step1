@@ -4,9 +4,11 @@ using KASHOP.BLL.Settings;
 using KASHOP.DAL.Data;
 using KASHOP.DAL.Extensions;
 using KASHOP.PL.Extensions;
+using KASHOP.PL.Handlers;
 using KASHOP.PL.Utils;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Serilog;
 
 namespace KASHOP.PL
 {
@@ -28,8 +30,19 @@ namespace KASHOP.PL
             builder.Services.AddAuthenticationConfig(builder.Configuration);
             builder.Services.AddLocalizationConfiguration();
             builder.Services.AddSeeders();
-            
+
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+            builder.Services.AddProblemDetails();
+
+            builder.Host.UseSerilog((context, configuration) =>
+            {
+                configuration.ReadFrom.Configuration(context.Configuration);
+            });
+
             var app = builder.Build();
+
+            app.UseSerilogRequestLogging();
+            app.UseExceptionHandler();
 
             // Configure the HTTP request pipeline.
             app.UseRequestLocalization(app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value);

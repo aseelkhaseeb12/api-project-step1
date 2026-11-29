@@ -4,6 +4,7 @@ using KASHOP.DAL.DTO.Responses;
 using KASHOP.DAL.Models;
 using Mapster;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 
 namespace KASHOP.BLL
 {
@@ -13,14 +14,16 @@ namespace KASHOP.BLL
         private readonly ITokenService _tokenService;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly IEmailService _emailService;
+        private readonly ILogger<AuthService> _logger;
 
         public AuthService(UserManager<ApplicationUser> userManager, ITokenService tokenService,
-            SignInManager<ApplicationUser> signInManager, IEmailService emailService)
+            SignInManager<ApplicationUser> signInManager, IEmailService emailService, ILogger<AuthService> logger)
         {
             _userManager = userManager;
             _tokenService = tokenService;
             _signInManager = signInManager;
             _emailService = emailService;
+            _logger = logger;
         }
         public async Task<Result<bool>> RegisterAsync(RegisterRequest request)
         {
@@ -43,6 +46,7 @@ namespace KASHOP.BLL
                 "</div>");
 
             await _userManager.AddToRoleAsync(user, "User");
+            _logger.LogInformation("User {UserId} registered", user.Id);
 
             return Result<bool>.Success(true);
         }
@@ -52,7 +56,10 @@ namespace KASHOP.BLL
             var user = await _userManager.FindByEmailAsync(request.Email);
 
             if (user is null)
+            {
+                _logger.LogWarning("Login failed : email not found {Email}", request.Email);
                 return Result<LoginResponse>.UnAuthorized(["invalid email or passwords"]);
+            }
 
             var result = await _signInManager.CheckPasswordSignInAsync(user, request.Password, true);
 

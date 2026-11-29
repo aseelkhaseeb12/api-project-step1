@@ -5,6 +5,7 @@ using KASHOP.DAL.DTO.Responses;
 using KASHOP.DAL.Models;
 using KASHOP.DAL.Repositories;
 using Mapster;
+using Microsoft.Extensions.Logging;
 
 namespace KASHOP.BLL
 {
@@ -13,12 +14,15 @@ namespace KASHOP.BLL
         private readonly IFileService _fileService;
         private readonly IGenericRepository<Product> _productRepo;
         private readonly IGenericRepository<Category> _categoryRepo;
+        private readonly ILogger<ProductService> _logger;
 
-        public ProductService(IFileService fileService, IGenericRepository<Product> productRepo, IGenericRepository<Category> categoryRepo)
+        public ProductService(IFileService fileService, IGenericRepository<Product> productRepo, 
+            IGenericRepository<Category> categoryRepo, ILogger<ProductService> logger)
         {
             _fileService = fileService;
             _productRepo = productRepo;
             _categoryRepo = categoryRepo;
+            _logger = logger;
         }
 
         public async Task<List<ProductResponse>> GetAllAsync(CancellationToken cancellationToken = default)
@@ -154,6 +158,8 @@ namespace KASHOP.BLL
 
             await _productRepo.RemoveAsync(product, cancellationToken);
             _fileService.Delete(imageName);
+
+            _logger.LogInformation("Deleteing product {ProductId}", id);
 
             return Result<bool>.Success(true);
         }

@@ -21,11 +21,11 @@ namespace KASHOP.PL.Controllers
             return Ok(result);
         }
 
-        [HttpPost("")]
-        public async Task<IActionResult> Create([FromForm] ProductRequest request, CancellationToken cancellationToken)
-        {
-            var result = await _service.CreateAsync(request, cancellationToken);
-            return result ? Ok() : BadRequest("invalid product data");
-        }
+        //[HttpPost("")]
+        //public async Task<IActionResult> Create([FromForm] ProductRequest request, CancellationToken cancellationToken)
+        //{
+        //    var result = await _service.CreateAsync(request, cancellationToken);
+        //    return result ? Ok() : BadRequest("invalid product data");
+        //}
     }
 }
