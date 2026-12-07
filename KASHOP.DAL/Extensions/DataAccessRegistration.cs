@@ -14,8 +14,8 @@ namespace KASHOP.DAL.Extensions
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
             service.AddHttpContextAccessor();
-
             service.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            service.AddScoped<IUnitofWork, UnitOfWork>();
 
             return service;
         }
