@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "/Kgsj7XhroA=",
+  "dgSpecHash": "XcnWf1pqHfs=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Aseel\\Documents\\Courses\\Backend\\ASP Dot Net Core\\tasks\\API\\API_Project_Step13\\KASHOP\\KASHOP.PL\\KASHOP.PL.csproj",
+  "projectFilePath": "C:\\Users\\Aseel\\Documents\\Courses\\Backend\\ASP Dot Net Core\\tasks\\API\\API_Project_Step14+15\\KASHOP\\KASHOP.PL\\KASHOP.PL.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Aseel\\.nuget\\packages\\azure.core\\1.41.0\\azure.core.1.41.0.nupkg.sha512",
     "C:\\Users\\Aseel\\.nuget\\packages\\azure.identity\\1.12.1\\azure.identity.1.12.1.nupkg.sha512",

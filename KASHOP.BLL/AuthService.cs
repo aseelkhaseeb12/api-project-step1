@@ -2,8 +2,10 @@
 using KASHOP.DAL.DTO.Requests;
 using KASHOP.DAL.DTO.Responses;
 using KASHOP.DAL.Models;
+using KASHOP.DAL.Repositories;
 using Mapster;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
 namespace KASHOP.BLL
@@ -12,15 +14,19 @@ namespace KASHOP.BLL
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly ITokenService _tokenService;
+        private readonly IConfiguration _configuration;
+        private readonly IUnitofWork _unitofWork;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly IEmailService _emailService;
         private readonly ILogger<AuthService> _logger;
 
-        public AuthService(UserManager<ApplicationUser> userManager, ITokenService tokenService,
-            SignInManager<ApplicationUser> signInManager, IEmailService emailService, ILogger<AuthService> logger)
+        public AuthService(UserManager<ApplicationUser> userManager, ITokenService tokenService, IConfiguration configuration,
+            IUnitofWork unitofWork, SignInManager<ApplicationUser> signInManager, IEmailService emailService, ILogger<AuthService> logger)
         {
             _userManager = userManager;
             _tokenService = tokenService;
+            _configuration = configuration;
+            _unitofWork = unitofWork;
             _signInManager = signInManager;
             _emailService = emailService;
             _logger = logger;
@@ -51,30 +57,46 @@ namespace KASHOP.BLL
             return Result<bool>.Success(true);
         }
 
-        public async Task<Result<LoginResponse>> LoginAsync(LoginRequest request)
+        public async Task<Result<AuthTokens>> LoginAsync(LoginRequest request)
         {
             var user = await _userManager.FindByEmailAsync(request.Email);
 
             if (user is null)
             {
                 _logger.LogWarning("Login failed : email not found {Email}", request.Email);
-                return Result<LoginResponse>.UnAuthorized(["invalid email or passwords"]);
+                return Result<AuthTokens>.UnAuthorized(["invalid email or passwords"]);
             }
 
             var result = await _signInManager.CheckPasswordSignInAsync(user, request.Password, true);
 
             if (result.IsNotAllowed)
-                return Result<LoginResponse>.Forbidden(["confirm your email"]);
+                return Result<AuthTokens>.Forbidden(["confirm your email"]);
 
             if (result.IsLockedOut)
-                return Result<LoginResponse>.Forbidden(["Account is locked, try again later"]);
+                return Result<AuthTokens>.Forbidden(["Account is locked, try again later"]);
 
             if (!result.Succeeded)
-                return Result<LoginResponse>.UnAuthorized(["invalid email or passwords"]);
+                return Result<AuthTokens>.UnAuthorized(["invalid email or passwords"]);
 
             var token = await _tokenService.GenerateJwt(user);
+            var refreshToken = _tokenService.GenerateRefreshToken();
+            var expiresAt = DateTime.UtcNow.AddDays(int.Parse(_configuration["Jwt:RefreshTokenDays"]));
 
-            return Result<LoginResponse>.Success(new LoginResponse { Token = token });
+            await _unitofWork.RefreshTokens.CreateAsync(new RefreshToken
+            {
+                TokenHash = _tokenService.HashToken(refreshToken),
+                ExpiresAt = expiresAt,
+                UserId = user.Id
+            });
+
+            await _unitofWork.SaveChangeAsync();
+
+            return Result<AuthTokens>.Success(new AuthTokens
+            {
+                AccessToken = token,
+                RefreshToken = refreshToken,
+                RefreshTokenExpiresAt = expiresAt
+            });
         }
 
         public async Task<Result<bool>> ConfirmEmailAsync(string userId, string token)
@@ -90,6 +112,42 @@ namespace KASHOP.BLL
             var result = await _userManager.ConfirmEmailAsync(user, token);
 
             return result.Succeeded ? Result<bool>.Success(true) : Result<bool>.Validation(["invalid or expired confirmation link"]);
+        }
+
+        public async Task<Result<string>> RefreshAsync(string refreshToken)
+        {
+            var tokenHash = _tokenService.HashToken(refreshToken);
+            var storedToken = await _unitofWork.RefreshTokens.GetOneAsync(
+                    filter: t => t.TokenHash == tokenHash,
+                    includes: [t => t.User]
+                );
+
+            if (storedToken is null || !storedToken.IsActive)
+            {
+                _logger.LogWarning("refresh failed : invalid or expired refresh token");
+                return Result<string>.UnAuthorized(["invalid or expired refresh token"]);
+            }
+
+            var accessToken = await _tokenService.GenerateJwt(storedToken.User);
+            return Result<string>.Success(accessToken);
+        }
+
+        public async Task<Result<bool>> LogoutAsync(string refreshToken)
+        {
+            var tokenHash = _tokenService.HashToken(refreshToken);
+            var storedToken = await _unitofWork.RefreshTokens.GetOneAsync(
+                    filter: t => t.TokenHash == tokenHash,
+                    includes: [t => t.User]
+                );
+
+            if (storedToken is null || !storedToken.IsActive)
+            {
+                return Result<bool>.Success(true);
+            }
+
+            storedToken.RevokedAt = DateTime.UtcNow;
+            await _unitofWork.SaveChangeAsync();
+            return Result<bool>.Success(true);
         }
     }
 }

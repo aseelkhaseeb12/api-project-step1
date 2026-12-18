@@ -1,0 +1,7 @@
+2026-12-18 19:57:06 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-18 19:57:10 [INF] Now listening on: https://localhost:7261
+2026-12-18 19:57:10 [INF] Now listening on: http://localhost:5142
+2026-12-18 19:57:10 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-18 19:57:10 [INF] Hosting environment: Development
+2026-12-18 19:57:10 [INF] Content root path: C:\Users\Aseel\Documents\Courses\Backend\ASP Dot Net Core\tasks\API\API_Project_Step14+15\KASHOP\KASHOP.PL
+2026-12-18 19:57:25 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.

@@ -7,7 +7,9 @@ namespace KASHOP.BLL
     public interface IAuthService
     {
         Task<Result<bool>> RegisterAsync(RegisterRequest request);
-        Task<Result<LoginResponse>> LoginAsync(LoginRequest request);
+        Task<Result<AuthTokens>> LoginAsync(LoginRequest request);
         Task<Result<bool>> ConfirmEmailAsync(string userId, string token);
+        Task<Result<string>> RefreshAsync(string refreshToken);
+        Task<Result<bool>> LogoutAsync(string refreshToken);
     }
 }

@@ -1,0 +1,48 @@
+2026-12-18 19:45:27 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-18 19:45:29 [INF] Now listening on: https://localhost:7261
+2026-12-18 19:45:29 [INF] Now listening on: http://localhost:5142
+2026-12-18 19:45:29 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-18 19:45:29 [INF] Hosting environment: Development
+2026-12-18 19:45:29 [INF] Content root path: C:\Users\Aseel\Documents\Courses\Backend\ASP Dot Net Core\tasks\API\API_Project_Step14+15\KASHOP\KASHOP.PL
+2026-12-18 19:45:31 [INF] HTTP GET /swagger responded 301 in 26.2539 ms
+2026-12-18 19:45:31 [INF] HTTP GET /swagger/index.html responded 200 in 187.3409 ms
+2026-12-18 19:45:31 [INF] HTTP GET /swagger/swagger-ui.css responded 200 in 151.0932 ms
+2026-12-18 19:45:31 [INF] HTTP GET /swagger/swagger-ui-standalone-preset.js responded 200 in 154.4631 ms
+2026-12-18 19:45:31 [INF] HTTP GET /swagger/swagger-ui-bundle.js responded 200 in 216.8307 ms
+2026-12-18 19:45:34 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 40.7444 ms
+2026-12-18 19:45:34 [INF] HTTP GET /swagger/favicon-32x32.png responded 200 in 0.3059 ms
+2026-12-18 19:46:09 [WRN] Login failed : email not found fuyfvk@gmail.com
+2026-12-18 19:46:09 [INF] HTTP POST /api/Auth/Login responded 401 in 673.6021 ms
+2026-12-18 19:46:29 [INF] HTTP POST /api/Auth/Login responded 200 in 404.1507 ms
+2026-12-18 19:47:01 [INF] HTTP GET /api/categories responded 200 in 285.5494 ms
+2026-12-18 19:47:16 [INF] HTTP GET /api/categories responded 200 in 14.4610 ms
+2026-12-18 19:47:19 [INF] HTTP GET /api/categories responded 200 in 21.6621 ms
+2026-12-18 19:47:29 [INF] HTTP GET /api/categories responded 200 in 12.5013 ms
+2026-12-18 19:47:31 [INF] HTTP GET /api/categories responded 200 in 8.3651 ms
+2026-12-18 19:47:33 [INF] HTTP GET /api/categories responded 200 in 9.7937 ms
+2026-12-18 19:47:41 [INF] HTTP GET /api/categories responded 200 in 53.2868 ms
+2026-12-18 19:47:44 [INF] HTTP GET /api/categories responded 200 in 35.9252 ms
+2026-12-18 19:47:47 [INF] HTTP GET /api/categories responded 200 in 10.7883 ms
+2026-12-18 19:48:10 [INF] HTTP GET /api/categories responded 200 in 7.9355 ms
+2026-12-18 19:48:13 [INF] HTTP GET /api/categories responded 200 in 10.5302 ms
+2026-12-18 19:48:15 [INF] HTTP GET /api/categories responded 200 in 15.6346 ms
+2026-12-18 19:48:16 [INF] HTTP GET /api/categories responded 200 in 41.2893 ms
+2026-12-18 19:48:18 [INF] HTTP GET /api/categories responded 200 in 14.3707 ms
+2026-12-18 19:49:46 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-18 19:49:47 [INF] Now listening on: https://localhost:7261
+2026-12-18 19:49:47 [INF] Now listening on: http://localhost:5142
+2026-12-18 19:49:47 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-18 19:49:47 [INF] Hosting environment: Development
+2026-12-18 19:49:47 [INF] Content root path: C:\Users\Aseel\Documents\Courses\Backend\ASP Dot Net Core\tasks\API\API_Project_Step14+15\KASHOP\KASHOP.PL
+2026-12-18 19:49:49 [INF] HTTP GET /swagger/index.html responded 200 in 176.3112 ms
+2026-12-18 19:49:50 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 89.5134 ms
+2026-12-18 19:50:23 [INF] HTTP GET /api/categories responded 401 in 16.2118 ms
+2026-12-18 19:50:27 [INF] HTTP POST /api/Auth/Login responded 200 in 593.8937 ms
+2026-12-18 19:50:36 [INF] HTTP GET /api/categories responded 200 in 269.3021 ms
+2026-12-18 19:51:41 [INF] HTTP GET /api/categories responded 401 in 11.9394 ms
+2026-12-18 19:56:55 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-18 19:56:59 [INF] Now listening on: https://localhost:7261
+2026-12-18 19:56:59 [INF] Now listening on: http://localhost:5142
+2026-12-18 19:56:59 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-18 19:56:59 [INF] Hosting environment: Development
+2026-12-18 19:56:59 [INF] Content root path: C:\Users\Aseel\Documents\Courses\Backend\ASP Dot Net Core\tasks\API\API_Project_Step14+15\KASHOP\KASHOP.PL
