@@ -7,6 +7,7 @@ namespace KASHOP.PL.Extensions
         public static IServiceCollection AddSeeders(this IServiceCollection service)
         {
             service.AddScoped<ISeedData, RoleSeedData>();
+            service.AddScoped<ISeedData, UserSeedData>();
             return service;
         }
     }

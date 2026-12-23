@@ -65,10 +65,19 @@ namespace KASHOP.PL
 
             using (var scope = app.Services.CreateScope())
             {
-                var seeders = scope.ServiceProvider.GetServices<ISeedData>();
-                foreach (var seeder in seeders)
+                var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+                try
                 {
-                    await seeder.DataSeed();
+                    var seeders = scope.ServiceProvider.GetServices<ISeedData>();
+                    foreach (var seeder in seeders)
+                    {
+                        await seeder.DataSeed();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    logger.LogCritical(ex, "Database seeding failed , application will stop");
+                    throw;
                 }
             }
 

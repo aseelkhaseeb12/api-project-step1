@@ -13,6 +13,7 @@ namespace KASHOP.BLL.Extensions
             service.AddScoped<ITokenService, TokenService>();
             service.AddScoped<IAuthService, AuthService>();
             service.AddTransient<IEmailService, EmailService>();
+            service.AddTransient<IUserManagementService, UserManagementService>();
 
             MapsterConfig.RegisterMappings();
 

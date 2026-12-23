@@ -1,5 +1,7 @@
-﻿using KASHOP.DAL.Data;
+﻿using KASHOP.BLL.Common;
+using KASHOP.DAL.Data;
 using KASHOP.DAL.Models;
+using KASHOP.PL.Authorization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
@@ -13,8 +15,21 @@ namespace KASHOP.PL.Extensions
         {
             AddIdentity(service);
             AddJwt(service, configuration);
+            AddPolicies(service);
 
             return service;
+        }
+
+        private static void AddPolicies(IServiceCollection service)
+        {
+            service.AddAuthorization(options =>
+            {
+                options.AddPolicy(AppPolicies.AdminOnly, policy =>
+                    policy.RequireRole(AppRoles.Admin, AppRoles.SuperAdmin));
+
+                options.AddPolicy(AppPolicies.SuperAdminOnly, policy =>
+                    policy.RequireRole(AppRoles.SuperAdmin));
+            });
         }
 
         private static void AddIdentity(IServiceCollection service)
