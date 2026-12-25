@@ -13,5 +13,7 @@
         public string? Street { get; set; }
         public DateTimeOffset? LockoutEnd { get; set; }
         public int AccessFailedCount { get; set; }
+        public DateTimeOffset? BlockUntil { get; set; }
+        public string? BlockReason { get; set; }
     }
 }
