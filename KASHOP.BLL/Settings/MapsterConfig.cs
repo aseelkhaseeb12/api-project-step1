@@ -38,6 +38,22 @@ namespace KASHOP.BLL.Settings
                 ;
             TypeAdapterConfig<ProductRequest, Product>.NewConfig()
                 .Ignore(dest => dest.MainImage);
+            TypeAdapterConfig<CartItem, CartItemResponse>.NewConfig()
+                .Map(
+                    dest => dest.Name, src => src.Product.Translations
+                    .Where(t => t.Language == CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)
+                    .Select(t => t.Name).FirstOrDefault()
+                )
+                .Map(
+                    dest => dest.MainImageUrl, src => $"/images/{src.Product.MainImage}"
+                )
+                .Map(
+                    dest => dest.UnitPrice, src => src.Product.Price
+                )
+                .Map(
+                    dest => dest.AvailableQuantity, src => src.Product.Quantity
+                )
+                ;
         }
     }
 }

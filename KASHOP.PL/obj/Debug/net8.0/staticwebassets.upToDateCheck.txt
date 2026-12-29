@@ -1,2 +1,5 @@
+wwwroot\images\09eb3ac0-fd43-481f-8909-8d4cca45a32e.webp
+wwwroot\images\1dcc7bb0-d0ab-4eff-972f-ab754f66c93d.webp
+wwwroot\images\5dc2dc6f-4468-40e8-9b8b-4557c88497fd.webp
 wwwroot\images\705796c0-7f1e-4ce8-99a7-43d450a8abdd.jpg
 wwwroot\images\e016fefd-ca39-4ebf-b38d-1e480007c342.jpg

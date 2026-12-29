@@ -8,6 +8,7 @@ namespace KASHOP.DAL.Repositories
         private readonly ApplicationDbContext _context;
         private IGenericRepository<Category> _categories;
         private IGenericRepository<Product> _products;
+        private IGenericRepository<CartItem> _cartItems;
         private IGenericRepository<RefreshToken> _refreshToken;
 
         public UnitOfWork(ApplicationDbContext context)
@@ -48,6 +49,18 @@ namespace KASHOP.DAL.Repositories
                     _products = new GenericRepository<Product>(_context);
                 }
                 return _products;
+            }
+        }
+
+        public IGenericRepository<CartItem> CartItems
+        {
+            get
+            {
+                if (_cartItems is null)
+                {
+                    _cartItems = new GenericRepository<CartItem>(_context);
+                }
+                return _cartItems;
             }
         }
 

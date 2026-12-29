@@ -14,10 +14,10 @@ namespace KASHOP.PL.Controllers
 
         }
 
-        [Authorize(Policy = AppPolicies.SuperAdminOnly)]
-        public async Task<IActionResult> ChangeRole()
-        {
+        //[Authorize(Policy = AppPolicies.SuperAdminOnly)]
+        //public async Task<IActionResult> ChangeRole()
+        //{
 
-        }
+        //}
     }
 }
